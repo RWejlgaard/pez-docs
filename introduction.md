@@ -14,5 +14,5 @@ Details on what I'm actually running and what I use it for can be found under th
 
 ## Locations
 
-My homelab setup spans two locations: London and Copenhagen. Each location has its own set of servers, which are documented in the "locations" folder.
+My homelab setup spans physical locations in London and Copenhagen, plus Hetzner Cloud servers in Helsinki and Nuremberg. All servers are connected via Tailscale. Each location is documented in the "locations" folder.
 

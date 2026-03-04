@@ -2,49 +2,49 @@
 
 This location is self-hosted and serves as my secondary location. The main firepower is located in London.
 
-I've set up a stack of servers at my Dad's place to work as an off-site location. These servers are not super powerful but they're excellent for hosting services that doesn't work with Cloudflare tunnels and require a static IP since my ISP in London likes to charge for that privilege.
+I've set up a stack of servers at my Dad's place to work as an off-site location. These servers are not super powerful but they're good for hosting services that need a static IP — my ISP in London charges for that privilege.
 
-At this location I have 3 servers setup, A, B and C. A and B are Lenovo "tiny" desktop computers. I really like these boxes. They're very compact at about the size of a lunchbox and power is provided via a normal ThinkPad charging brick. The last server is a Raspberry Pi 4.
-
-I have some more thoughts about the hostname detailed in my principal page for [hostnames](../principles/hostnames)
+At this location I have 3 servers: A, B, and C. A and B are Lenovo "tiny" desktop computers — compact, about the size of a lunchbox, powered by a standard ThinkPad charging brick. C is a Debian general-purpose box.
 
 ## Networking
 
-There's not much to talk about here. Since it's not my house I'm not really at liberty to install a balls-to-the-wall networking setup. So I'm using the ISP provided router with each of the 3 servers connected directly to the built in switch in the router.
+Since it's not my house I'm not really at liberty to install a serious networking setup. Using the ISP-provided router with each server connected directly to its built-in switch. The connection is a symmetrical 500 Mbit — plenty for what's running here.
 
-The connection is a symmetrical 500 Mbit. Plenty for hosting a few websites or other smaller services.
-
-## Hardware Specs
+## Servers
 
 ### copenhagen-a
 
-|Component|Value|
+Game servers host. Runs Ubuntu 22.04. Tailscale IP: 100.89.206.60. Disk at 26%.
+
+Docker workloads:
+- Minecraft (marctv/minecraft-papermc-server)
+
+Native (systemd) workloads:
+- MaNGOS Zero WoW server (`mangos-realmd` + `mangos-world` services)
+- Running as the `mangos` user from `/home/mangos/mangos/zero/`
+- MariaDB for WoW databases
+
+**Hardware:**
+
+| Component | Value |
 |---|---|
-|CPU|Intel i5 4570T|
-|vCPUs|4|
-|Memory|6 GB|
-|GPU|On-board CPU|
-|Boot Storage|500 GB|
-|Extra Storage|N/A|
+| CPU | Intel i5 4570T |
+| vCPUs | 4 |
+| Memory | 16 GB |
+| Boot Storage | 500 GB |
 
 ### copenhagen-b
 
-|Component|Value|
-|---|---|
-|CPU|Intel i5 4570T|
-|vCPUs|4|
-|Memory|6 GB|
-|GPU|On-board CPU|
-|Boot Storage|500 GB|
-|Extra Storage|N/A|
+Offline. Pending reinstall.
 
 ### copenhagen-c
 
-|Component|Value|
+General purpose, lightly used. Runs Debian 12. Tailscale IP: 100.115.45.53. Disk at 15%.
+
+No active workloads at this time.
+
+**Hardware:**
+
+| Component | Value |
 |---|---|
-|CPU|ARM Cortex-A72|
-|vCPUs|4|
-|Memory|8 GB|
-|GPU|On-board CPU|
-|Boot Storage|128 GB|
-|Extra Storage|N/A|
+| Boot Storage | 117 GB |
