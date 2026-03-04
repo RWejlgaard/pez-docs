@@ -1,50 +1,49 @@
 # Copenhagen
 
-This location is self-hosted and serves as my secondary location. The main firepower is located in London.
+This location serves as my secondary off-site setup, hosted at my dad's place. The main firepower is in London; Copenhagen fills the gap for services that don't work well behind Cloudflare tunnels and benefit from a static IP.
 
-I've set up a stack of servers at my Dad's place to work as an off-site location. These servers are not super powerful but they're excellent for hosting services that doesn't work with Cloudflare tunnels and require a static IP since my ISP in London likes to charge for that privilege.
-
-At this location I have 3 servers setup, A, B and C. A and B are Lenovo "tiny" desktop computers. I really like these boxes. They're very compact at about the size of a lunchbox and power is provided via a normal ThinkPad charging brick. The last server is a Raspberry Pi 4.
-
-I have some more thoughts about the hostname detailed in my principal page for [hostnames](../principles/hostnames)
+Three servers: A, B, and C. Copenhagen-A and B are Lenovo ThinkCentre Tiny desktops — very compact, about the size of a lunchbox, powered by standard ThinkPad bricks. Copenhagen-C is a Raspberry Pi 4. Copenhagen-B is currently offline pending reinstall.
 
 ## Networking
 
-There's not much to talk about here. Since it's not my house I'm not really at liberty to install a balls-to-the-wall networking setup. So I'm using the ISP provided router with each of the 3 servers connected directly to the built in switch in the router.
+Nothing exotic here. Since it's not my house, I'm not at liberty to go all-out on networking. Each server plugs directly into the ISP-provided router via its built-in switch.
 
-The connection is a symmetrical 500 Mbit. Plenty for hosting a few websites or other smaller services.
+The connection is a symmetrical 500 Mbit. Plenty for hosting services.
 
 ## Hardware Specs
 
 ### copenhagen-a
 
-|Component|Value|
+| Component | Value |
 |---|---|
-|CPU|Intel i5 4570T|
-|vCPUs|4|
-|Memory|6 GB|
-|GPU|On-board CPU|
-|Boot Storage|500 GB|
-|Extra Storage|N/A|
+| CPU | Intel i5 4570T |
+| vCPUs | 4 |
+| Memory | 6 GB |
+| OS | Ubuntu |
+| Boot Storage | 500 GB |
+
+Runs a Minecraft server (Docker) and a World of Warcraft vanilla server (MaNGOS Zero, running as systemd services). Mostly a fun/personal gaming server.
 
 ### copenhagen-b
 
-|Component|Value|
+| Component | Value |
 |---|---|
-|CPU|Intel i5 4570T|
-|vCPUs|4|
-|Memory|6 GB|
-|GPU|On-board CPU|
-|Boot Storage|500 GB|
-|Extra Storage|N/A|
+| CPU | Intel i5 4570T |
+| vCPUs | 4 |
+| Memory | 6 GB |
+| OS | — (pending reinstall) |
+| Boot Storage | 500 GB |
+
+Currently offline. Pending OS reinstall.
 
 ### copenhagen-c
 
-|Component|Value|
+| Component | Value |
 |---|---|
-|CPU|ARM Cortex-A72|
-|vCPUs|4|
-|Memory|8 GB|
-|GPU|On-board CPU|
-|Boot Storage|128 GB|
-|Extra Storage|N/A|
+| CPU | ARM Cortex-A72 |
+| vCPUs | 4 |
+| Memory | 8 GB |
+| OS | Linux |
+| Boot Storage | 128 GB |
+
+Very lightly utilised at the moment.

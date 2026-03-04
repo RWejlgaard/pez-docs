@@ -1,56 +1,57 @@
 # London
 
-This location is my primary one. It's hosted at my address in northwest London in my rack cabinet in my bedroom (doubles as a white noise machine for falling asleep).
+This location is my primary one. It's hosted at my address in northwest London in a rack cabinet in my bedroom (doubles as a white noise machine for falling asleep).
 
-It consists of 3 servers, A,B and C. 
-
-A and B are my old personal computers but since I don't play that many games anymore the servers are now retired into the coal mine that is their duty as servers.
-
-The "C" server is a raspberry pi 4. I plan to replace this once raspberry pi 5's become generally available. As well as increase the amount to fill out the 1U of rack space that can contain up to 4 Pi's.
+It consists of three servers — A, B, and C. A and B are repurposed personal gaming rigs. London-C is currently offline pending a reinstall.
 
 ## Networking
 
-Networking is fairly overkill I have to admit. I'm using a Ubiquiti Dream Machine Special Edition as my router which gives my excellent routing performance compared to a normal ISP-provided router.
+Networking is fairly overkill, I have to admit. I'm using a Ubiquiti Dream Machine Special Edition as my router, which gives me excellent routing performance compared to a normal ISP-provided router.
 
-My ISP (BT) are charging me about £90 for a 1Gbit/300Mbit connection. This connection is fine, latency is a tad high at times for a supposedly "fiber" link.
+My ISP (BT) charges around £90 for a 1 Gbit/300 Mbit connection.
 
-I've been pretty lucky that my flat is equipped with Cat 5 cabling in the walls which is accessible via a patch panel in my utility closet. All cables in the wall are connected to a Ubiquiti switch which is mounted onto the wall of the closet.
+My flat is equipped with Cat 5 cabling in the walls, accessible via a patch panel in the utility closet. All wall cables connect to a Ubiquiti switch mounted in that closet.
 
-## Other bits
-
-I was getting fed up having to load up grafana on my devices just to have a quick glance to check if all is doing okay so I invested in a refurbished tablet that I've stuck onto the side of my fridge in my living room. This way, I can sit in the couch and glance at various dashboards.
+I've got a refurbished tablet stuck to the side of my fridge in the living room showing various Grafana dashboards — a much nicer way to check on things than loading up a browser.
 
 ## Hardware Specs
 
 ### london-a
 
-|Component|Value|
+| Component | Value |
 |---|---|
-|CPU|Intel i7 4790K|
-|vCPUs|8|
-|Memory|32 GB|
-|GPU|On-board CPU|
-|Boot Storage|1 TB|
-|Extra Storage|N/A|
+| CPU | Intel i7 4790K |
+| vCPUs | 8 |
+| Memory | 32 GB |
+| OS | FreeBSD |
+| Boot Storage | 1 TB |
+
+london-a runs the monitoring stack — Prometheus and Grafana — on FreeBSD. The BSD base keeps it lean and stable for a machine that mostly just scrapes metrics and serves dashboards.
 
 ### london-b
 
-|Component|Value|
+| Component | Value |
 |---|---|
-|CPU|Threadripper 3970X|
-|vCPUs|64|
-|Memory|64 GB|
-|GPU|Nvidia GTX 980|
-|Boot Storage|500 GB|
-|Extra Storage|96 TB|
+| CPU | Threadripper 3970X |
+| vCPUs | 64 |
+| Memory | 64 GB |
+| GPU | Nvidia GTX 980 |
+| OS | Ubuntu |
+| Boot Storage | 500 GB |
+| ZFS Pool | 87 TB raw (3× RAIDZ1, 4 disks each) |
+
+london-b is the workhorse. It runs Plex Media Server natively, plus a stack of Docker services: the `*arr` suite, Nextcloud AIO, Navidrome, Jellyseer, slskd, and several Prometheus exporters.
+
+Storage is a ZFS pool named `hdd` — three RAIDZ1 vdevs of four disks each (12 disks total), giving roughly 62 TB usable. Each vdev can tolerate one disk failure. Weekly scrubs run on Sundays.
 
 ### london-c
 
-|Component|Value|
+| Component | Value |
 |---|---|
-|CPU|ARM Cortex-A72|
-|vCPUs|4|
-|Memory|8 GB|
-|GPU|On-board CPU|
-|Boot Storage|128 GB|
-|Extra Storage|N/A|
+| CPU | ARM Cortex-A72 |
+| vCPUs | 4 |
+| Memory | 8 GB |
+| OS | — (pending reinstall) |
+| Boot Storage | 128 GB |
+
+Currently offline. Pending OS reinstall.
