@@ -2,55 +2,70 @@
 
 This location is my primary one. It's hosted at my address in northwest London in my rack cabinet in my bedroom (doubles as a white noise machine for falling asleep).
 
-It consists of 3 servers, A,B and C. 
+It consists of 3 servers: A, B, and C.
 
-A and B are my old personal computers but since I don't play that many games anymore the servers are now retired into the coal mine that is their duty as servers.
+A and B are my old personal computers retired into server duty. london-a is now running FreeBSD as a dedicated monitoring host. london-b is the workhorse — primary storage and media server.
 
-The "C" server is a raspberry pi 4. I plan to replace this once raspberry pi 5's become generally available. As well as increase the amount to fill out the 1U of rack space that can contain up to 4 Pi's.
+london-c is currently offline and pending reinstall.
 
 ## Networking
 
-Networking is fairly overkill I have to admit. I'm using a Ubiquiti Dream Machine Special Edition as my router which gives my excellent routing performance compared to a normal ISP-provided router.
+Networking is fairly overkill I have to admit. I'm using a Ubiquiti Dream Machine Special Edition as my router which gives me excellent routing performance compared to a normal ISP-provided router.
 
-My ISP (BT) are charging me about £90 for a 1Gbit/300Mbit connection. This connection is fine, latency is a tad high at times for a supposedly "fiber" link.
+My ISP (BT) charges me about £90 for a 1Gbit/300Mbit connection. All servers are connected via Cat 5 cabling in the walls, accessible through a patch panel in the utility closet, connected to a Ubiquiti switch.
 
-I've been pretty lucky that my flat is equipped with Cat 5 cabling in the walls which is accessible via a patch panel in my utility closet. All cables in the wall are connected to a Ubiquiti switch which is mounted onto the wall of the closet.
-
-## Other bits
-
-I was getting fed up having to load up grafana on my devices just to have a quick glance to check if all is doing okay so I invested in a refurbished tablet that I've stuck onto the side of my fridge in my living room. This way, I can sit in the couch and glance at various dashboards.
-
-## Hardware Specs
+## Servers
 
 ### london-a
 
-|Component|Value|
+Monitoring server. Runs FreeBSD 14.3. Very lightly loaded — disk at 6%.
+
+Runs:
+- Prometheus (metrics collection)
+- Grafana (dashboards)
+
+Accessible at:
+- grafana.pez.sh (behind Authelia)
+- prometheus.pez.sh (behind Authelia)
+
+**Hardware:**
+
+| Component | Value |
 |---|---|
-|CPU|Intel i7 4790K|
-|vCPUs|8|
-|Memory|32 GB|
-|GPU|On-board CPU|
-|Boot Storage|1 TB|
-|Extra Storage|N/A|
+| CPU | Intel i7 4790K |
+| vCPUs | 8 |
+| Memory | 32 GB |
+| Boot Storage | 1 TB |
 
 ### london-b
 
-|Component|Value|
+Primary storage and media server. Runs Ubuntu 24.04. Tailscale IP: 100.84.65.101.
+
+ZFS pool `hdd`: 3× RAIDZ1 arrays (8 drives total). 46T used / 18T free / 64T total. Weekly scrub on Sundays. Disk at 72%.
+
+Docker workloads:
+- Nextcloud AIO (cloud.pez.sh)
+- Jellyfin (jellyfin.pez.sh)
+- Plex (plex.pez.sh)
+- Radarr, Sonarr, Lidarr, Readarr, Prowlarr (arr stack)
+- Transmission (download.pez.sh)
+- Navidrome (music.pez.sh)
+- Jellyseerr / Overseerr (request.pez.sh)
+- slskd / Soulseek (soulseek.pez.sh)
+- smartctl exporter
+- prom-plex-exporter
+
+**Hardware:**
+
+| Component | Value |
 |---|---|
-|CPU|Threadripper 3970X|
-|vCPUs|64|
-|Memory|64 GB|
-|GPU|Nvidia GTX 980|
-|Boot Storage|500 GB|
-|Extra Storage|96 TB|
+| CPU | Threadripper 3970X |
+| vCPUs | 64 |
+| Memory | 64 GB |
+| GPU | Nvidia GTX 980 |
+| Boot Storage | 500 GB |
+| ZFS Storage | ~64 TB usable |
 
 ### london-c
 
-|Component|Value|
-|---|---|
-|CPU|ARM Cortex-A72|
-|vCPUs|4|
-|Memory|8 GB|
-|GPU|On-board CPU|
-|Boot Storage|128 GB|
-|Extra Storage|N/A|
+Offline. Pending reinstall.
